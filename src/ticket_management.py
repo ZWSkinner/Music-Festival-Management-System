@@ -1,3 +1,6 @@
+import json
+
+
 """
 The main structure for ticket management
 of the music festival management system
@@ -31,25 +34,61 @@ def read_ticket():
 
 def update_ticket(ticket_name):
     for i in range(len(ticket_record)):
-        if ticket_name == ticket_record[i][1]:
-            print(f"The current ticket info is: {ticket_record[i]}")
+        if ticket_name == ticket_record[i][0]:
+            current_ticket = ticket_record[i]
+            print(f"The current ticket info is: {current_ticket}")
 
-    update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
-    if update_operation == "N" | update_operation == "name":
-        print("What do you want the new name to be?: ")  
-    #provide rest of functionality
+            update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
+                
+            if update_operation == "n" | update_operation == "name":
+                new_name = input("What do you want the new name to be?: ")
+                current_ticket[0] = new_name
+        
+        
+            if update_operation == "p" | update_operation == "price":
+                new_price = input("What do you want the new price to be?: ")
+                current_ticket[1] = new_price
+        
+            if update_operation == "q" | update_operation == "quantity":
+                new_quantity = input("What do you want the new quantity to be?: ")  
+                current_ticket[2] = new_quantity
 
-"""
-def delete_ticket():
+        else:
+            print("Ticket not found")
+
+    
+
+def delete_ticket(ticket_name):
+    for i in range(len(ticket_record)):
+            if ticket_name == ticket_record[i][0]:
+                current_ticket = ticket_record[i]
+                print(f"The current ticket info is: {current_ticket}")
+
+                deletion_confirmation = input(f"Are you sure you wish to delete {current_ticket[i]}?: ").lower()
+                if deletion_confirmation == "y" | deletion_confirmation == "yes":
+                    for i in range(i, len(ticket_record)):
+                        ticket_record[i] = ticket_record[i+1]
+
+                else:
+                    print("deletion aborted")
+
+            else:
+                print("Ticket not found")
 
 
 
-def buy_ticket():
+def buy_ticket(ticket_name):
+    for i in range(len(ticket_record)):
+            if ticket_name == ticket_record[i][0]:
+                current_ticket = ticket_record[i]
+
+                current_ticket[2] =- 1
+                print(f"The new quantity for {current_ticket[0]} is {current_ticket[2]}")
 
 
-"""
+
 #Loops infinitely until exit is entered
-# !!! Still need to incorporate exit in every input unless crtl+c
+# TODO Still need to incorporate exit in every input unless crtl+c
 while (ticket_operation != "exit"):
 
     ticket_operation = input("what do you wish to do?:\n[C]reate\n[R]ead\n[U]pdate\n[D]elete\n[B]uy").lower()
