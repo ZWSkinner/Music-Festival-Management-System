@@ -7,12 +7,13 @@ of the music festival management system
 """
 
 tickets_remaining = 0
+ticket_operation = 0
 
 ticket_name = ""
 ticket_price = ""
 ticket_quantity = ""
 
-ticket_record = []
+ticket_record = [["Standard", 5.00, 500],["VIP", 10.00, 200]]
 current_ticket = []
 
 #Program introduction
@@ -40,16 +41,16 @@ def update_ticket(ticket_name):
 
             update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
                 
-            if update_operation == "n" | update_operation == "name":
+            if update_operation == "n" or update_operation == "name":
                 new_name = input("What do you want the new name to be?: ")
                 current_ticket[0] = new_name
         
         
-            if update_operation == "p" | update_operation == "price":
+            if update_operation == "p" or update_operation == "price":
                 new_price = input("What do you want the new price to be?: ")
                 current_ticket[1] = new_price
         
-            if update_operation == "q" | update_operation == "quantity":
+            if update_operation == "q" or update_operation == "quantity":
                 new_quantity = input("What do you want the new quantity to be?: ")  
                 current_ticket[2] = new_quantity
 
@@ -65,8 +66,8 @@ def delete_ticket(ticket_name):
                 print(f"The current ticket info is: {current_ticket}")
 
                 deletion_confirmation = input(f"Are you sure you wish to delete {current_ticket[i]}?: ").lower()
-                if deletion_confirmation == "y" | deletion_confirmation == "yes":
-                    for i in range(i, len(ticket_record)):
+                if deletion_confirmation == "y" or deletion_confirmation == "yes":
+                    for i in range(i, len(ticket_record)-1):
                         ticket_record[i] = ticket_record[i+1]
 
                 else:
@@ -80,10 +81,17 @@ def delete_ticket(ticket_name):
 def buy_ticket(ticket_name):
     for i in range(len(ticket_record)):
             if ticket_name == ticket_record[i][0]:
-                current_ticket = ticket_record[i]
 
-                current_ticket[2] =- 1
+                current_ticket = ticket_record[i]
+                print(f"Current quantity for {current_ticket[0]} is {current_ticket[2]}")
+
+                current_ticket[2] = current_ticket[2] - 1
+                print(current_ticket[2])
                 print(f"The new quantity for {current_ticket[0]} is {current_ticket[2]}")
+                break
+
+            else:
+                print("Ticket not found")
 
 
 
@@ -91,23 +99,25 @@ def buy_ticket(ticket_name):
 # TODO Still need to incorporate exit in every input unless crtl+c
 while (ticket_operation != "exit"):
 
-    ticket_operation = input("what do you wish to do?:\n[C]reate\n[R]ead\n[U]pdate\n[D]elete\n[B]uy").lower()
+    ticket_operation = input("what do you wish to do?:\n[C]reate\n[R]ead\n[U]pdate\n[D]elete\n[B]uy\n").lower()
 
-    if (ticket_operation == "c") | (ticket_operation == "create"):
+    if (ticket_operation == "c") or (ticket_operation == "create"):
         create_ticket()
 
-    elif (ticket_operation == "r") | (ticket_operation == "read"):
+    elif (ticket_operation == "r") or (ticket_operation == "read"):
         read_ticket()
 
-    elif (ticket_operation == "u") | (ticket_operation == "update"):
-        ticket_name = input("what is the name of the record to delete?: ")
+    elif (ticket_operation == "u") or (ticket_operation == "update"):
+        ticket_name = input("what is the name of the ticket to update?: ")
         update_ticket(ticket_name)
 
-    elif(ticket_operation == "d") | (ticket_operation == "delete"):
-        delete_ticket()
+    elif(ticket_operation == "d") or (ticket_operation == "delete"):
+        ticket_name = input("What is the name of the ticket to delete?: ")
+        delete_ticket(ticket_name)
 
-    elif(ticket_operation == "b") | (ticket_operation == "buy"):
-        buy_ticket()
+    elif(ticket_operation == "b") or (ticket_operation == "buy"):
+        ticket_name = input("What is the name of the ticket to buy?: ")
+        buy_ticket(ticket_name)
 
     elif(ticket_operation == "exit"):
         break
