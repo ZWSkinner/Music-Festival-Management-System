@@ -1,4 +1,4 @@
-import stage_management  # pyright: ignore[reportMissingImports]
+from src import stage_management  # pyright: ignore[reportMissingImports]
 import pytest
 
 

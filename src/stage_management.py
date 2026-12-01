@@ -1,16 +1,19 @@
-import csv
-from pathlib import Path
+import json
 """todo:
-add functionality to update and delete stages.
 add persistence to the stages dictionary using a file type try json.
 after all done change back #inputs as its easier to make pytests without inputs.
 """
 stages = {}
-
+"""
+def loadjson():
+    
+    .    
+"""    
+    
 def stage_management(stageinput):
     while True:
         stageinput = stageinput.lower()
-        #input("What do you want? add/view/update/delete/exit: ")
+        #input("What do you want in stage management? add/view/update/delete/exit: ")
         print(stageinput)
         if stageinput == "add":
             add()
