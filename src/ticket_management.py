@@ -13,7 +13,7 @@ ticket_name = ""
 ticket_price = ""
 ticket_quantity = ""
 
-ticket_record = [["Standard", 5.00, 500],["VIP", 10.00, 200]]
+ticket_record = [["Standard", 8.00, 500],["VIP", 10.00, 200]]
 current_ticket = []
 
 #Program introduction
@@ -26,8 +26,21 @@ print("#################################")
 
 def create_ticket():
     ticket_name = input("Ticket name: ")
-    ticket_price = int(input("ticket price: "))
+    ticket_price = float(input("ticket price: "))
     ticket_quantity = int(input("ticket quantity: "))
+    print(f"input ticket info:\nName:{ticket_name}\nPrice{ticket_price}\nQuantity:{ticket_quantity}")
+
+    create_ticket_confirmation = input("Are you sure you wish to proceed with these values?").lower()
+    if create_ticket_confirmation == "y" or create_ticket_confirmation == "yes":
+        current_ticket[0] = ticket_name
+        current_ticket[1] = ticket_price
+        current_ticket[2] = ticket_quantity
+        ticket_record.append(current_ticket)
+    
+
+
+
+
 
 def read_ticket():
     for i in range(len(ticket_record)):
@@ -111,11 +124,11 @@ while (ticket_operation != "exit"):
         ticket_name = input("what is the name of the ticket to update?: ")
         update_ticket(ticket_name)
 
-    elif(ticket_operation == "d") or (ticket_operation == "delete"):
+    elif (ticket_operation == "d") or (ticket_operation == "delete"):
         ticket_name = input("What is the name of the ticket to delete?: ")
         delete_ticket(ticket_name)
 
-    elif(ticket_operation == "b") or (ticket_operation == "buy"):
+    elif (ticket_operation == "b") or (ticket_operation == "buy"):
         ticket_name = input("What is the name of the ticket to buy?: ")
         buy_ticket(ticket_name)
 
