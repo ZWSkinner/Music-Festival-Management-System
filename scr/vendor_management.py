@@ -8,7 +8,7 @@ def addVendor():
     vendors.append(vendor)
     return
     
-    
+
 def viewVendor(vendors):
     for vendor in vendors:
         print("################")
@@ -16,3 +16,24 @@ def viewVendor(vendors):
         print(f"Vendor Food Type: {vendor[1]}")
         print(f"Vendor Pitch Location: {vendor[2]}")
         print("################")
+    update = input("Would you like to update the vendor list: ")
+    if update == "yes":
+        updateVendor()
+    else:
+        return
+    
+def updateVendor(vendors):
+    for i, vendor in enumerate(vendors):
+        print(f"{i + 1}.{vendor[0]}") #displays the vendor names
+
+    choice = int(input("Which vendor would you like to update: ")) - 1
+    if 0 <= choice < len(vendors):
+        print(f"Current Vendor Name: {vendors[choice][0]}")
+        print(f"Current Vendor Food Type: {vendors[choice][1]}")
+        print(f"Current Vendor Pitch Location: {vendors[choice][2]}")
+        print("")
+        print("################")
+        print("")
+        vendors[choice][0] = input("New Vendor Name: ")
+        vendors[choice][1] = input("New Vendor Food Type: ")
+        vendors[choice][2] = input("New Vendor Pitch Location: ")
