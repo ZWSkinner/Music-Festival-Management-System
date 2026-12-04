@@ -1,12 +1,42 @@
 vendors = []
 
+def vendorManagment():
+    print("################")
+    print("")
+    print("Welcome to the vendor management system.")
+    print("")
+    print("################")
+    print("Would you like to:")
+    print("[A]dd")
+    print("[V]iew")
+    print("[U]pdate")
+    print("[D]elete")
+    while True:
+        selected = input("Plese input your choice:").lower()
+        if selected == "a":
+            addVendor()
+            break
+        elif selected == "v":
+            viewVendor(vendors)
+            break
+        elif selected == "u":
+            updateVendor(vendors)
+            break
+        elif selected == "d":
+            deleteVendor(vendors)
+            break
+        else:
+            print("################")
+            print("Invalid input please input one of the following letters. A for Add, V for View, U for Update or D for Delete.")
+            print("################")
+
 def addVendor():
     vendorName = input("Vendor Name: ")
     vendorFoodType = input("Vendor Food Type: ")
     vendorPitch = input("Vendor Pitch Location: ")
     vendor = [vendorName, vendorFoodType, vendorPitch]
     vendors.append(vendor)
-    return
+    vendorManagment()
     
 
 def viewVendor(vendors):
@@ -16,11 +46,11 @@ def viewVendor(vendors):
         print(f"Vendor Food Type: {vendor[1]}")
         print(f"Vendor Pitch Location: {vendor[2]}")
         print("################")
-    update = input("Would you like to update the vendor list: ")
+    update = input("Would you like to update the vendor list: ").lower()
     if update == "yes":
-        updateVendor()
+        updateVendor(vendors)
     else:
-        return
+        vendorManagment()
     
 def updateVendor(vendors):
     for i, vendor in enumerate(vendors):
@@ -44,11 +74,16 @@ def updateVendor(vendors):
     vendors[choice][0] = input("New Vendor Name: ")
     vendors[choice][1] = input("New Vendor Food Type: ")
     vendors[choice][2] = input("New Vendor Pitch Location: ")
+    option = input("Would you like to update a different vendor: ").lower()
+    if option == "yes":
+        updateVendor(vendors)
+    else:
+        vendorManagment()
     
 def deleteVendor(vendors):
     if len(vendors) == 0:
-        print("There are now vendors.")
-        return
+        print("There are no vendors to delete.")
+        vendorManagment()
     for i, vendor in enumerate(vendors):
         print(f"{i + 1}.{vendor[0]}") #displays the vendor names
     while True:
@@ -74,6 +109,8 @@ def deleteVendor(vendors):
                 deleteVendor(vendors)
                 break
             else:
-                return
+                vendorManagment()
         else:
             print("Please enter a valid answer. Yes/No")
+            
+vendorManagment()
