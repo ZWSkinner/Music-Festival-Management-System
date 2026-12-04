@@ -1,5 +1,5 @@
 vendors = []
-
+#Change this function so that it is not as long as when the invalid message gets displade it gets hidden by the message before it.
 def vendorManagment():
     print("################")
     print("")
@@ -30,6 +30,7 @@ def vendorManagment():
             print("Invalid input please input one of the following letters. A for Add, V for View, U for Update or D for Delete.")
             print("################")
 
+#add a confirmation message so they know its been added and the option to add another one
 def addVendor():
     vendorName = input("Vendor Name: ")
     vendorFoodType = input("Vendor Food Type: ")
@@ -46,6 +47,7 @@ def viewVendor(vendors):
         print(f"Vendor Food Type: {vendor[1]}")
         print(f"Vendor Pitch Location: {vendor[2]}")
         print("################")
+    #Change so if an answer the isnt no gets inputted it doesn't go to vendorManagement
     update = input("Would you like to update the vendor list: ").lower()
     if update == "yes":
         updateVendor(vendors)
