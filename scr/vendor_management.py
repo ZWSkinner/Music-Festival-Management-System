@@ -25,15 +25,22 @@ def viewVendor(vendors):
 def updateVendor(vendors):
     for i, vendor in enumerate(vendors):
         print(f"{i + 1}.{vendor[0]}") #displays the vendor names
-
-    choice = int(input("Which vendor would you like to update: ")) - 1
-    if 0 <= choice < len(vendors):
-        print(f"Current Vendor Name: {vendors[choice][0]}")
-        print(f"Current Vendor Food Type: {vendors[choice][1]}")
-        print(f"Current Vendor Pitch Location: {vendors[choice][2]}")
-        print("")
-        print("################")
-        print("")
-        vendors[choice][0] = input("New Vendor Name: ")
-        vendors[choice][1] = input("New Vendor Food Type: ")
-        vendors[choice][2] = input("New Vendor Pitch Location: ")
+    while True:
+        try:
+            choice = int(input("Which vendor would you like to update: ")) - 1
+            if 0 <= choice < len(vendors):
+                break
+            else:
+                print("Please input a valid vendor number.")
+        except ValueError:
+            print("Please input the number of the vendor.")
+    
+    print(f"Current Vendor Name: {vendors[choice][0]}")
+    print(f"Current Vendor Food Type: {vendors[choice][1]}")
+    print(f"Current Vendor Pitch Location: {vendors[choice][2]}")
+    print("")
+    print("################")
+    print("")
+    vendors[choice][0] = input("New Vendor Name: ")
+    vendors[choice][1] = input("New Vendor Food Type: ")
+    vendors[choice][2] = input("New Vendor Pitch Location: ")
