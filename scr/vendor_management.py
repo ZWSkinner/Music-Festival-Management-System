@@ -1,11 +1,12 @@
 vendors = []
 #Change this function so that it is not as long as when the invalid message gets displade it gets hidden by the message before it.
+print("################")
+print("")
+print("Welcome to the vendor management system.")
+print("")
+print("################")
+    
 def vendorManagment():
-    print("################")
-    print("")
-    print("Welcome to the vendor management system.")
-    print("")
-    print("################")
     print("Would you like to:")
     print("[A]dd")
     print("[V]iew")
