@@ -13,7 +13,7 @@ ticket_name = ""
 ticket_price = ""
 ticket_quantity = ""
 
-ticket_record = [["Standard", 8.00, 500],["VIP", 10.00, 200]]
+ticket_record = [["Standard", 5.00, 500],["VIP", 10.00, 200]]
 current_ticket = []
 
 #Program introduction
@@ -29,9 +29,9 @@ def create_ticket():
     ticket_name = input("Ticket name: ")
     if ticket_name == "e" or  ticket_name == "exit":
         return "cancelled ticket creation"
-    ticket_price = round(float(input("ticket price: ")),2)
+    ticket_price = round(float(input("ticket price: ")),3) #TODO take raw input, and move into try catch, and convert and round 
     ticket_quantity = int(input("ticket quantity: "))
-    print(f"input ticket info:\nName:{ticket_name}\nPrice{ticket_price}\nQuantity:{ticket_quantity}")
+    print(f"\ninput ticket info:\nName: {ticket_name}\nPrice: {ticket_price}\nQuantity: {ticket_quantity}")
 
     create_ticket_confirmation = input("Are you sure you wish to proceed with these values? ").lower()
     
@@ -56,57 +56,64 @@ def read_ticket():
     for i in range(len(ticket_record)):
         print(ticket_record[i])
 
+
+
 def update_ticket(ticket_name):
-    print("###Update Tickets###")
     for i in range(len(ticket_record)):
         if ticket_name == ticket_record[i][0]:
             current_ticket = ticket_record[i]
             print(f"The current ticket info is: {current_ticket}")
-
-        update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
-
-        if update_operation == "e" or update_operation == "exit":
-            return "cancelled ticket update"
-        
-        if update_operation == "n" or update_operation == "name":
-            new_name = input("What do you want the new name to be?: ")
-            current_ticket[0] = new_name
-    
-        if update_operation == "p" or update_operation == "price":
-            new_price = input("What do you want the new price to be?: ")
-            current_ticket[1] = new_price
-    
-        if update_operation == "q" or update_operation == "quantity":
-            new_quantity = input("What do you want the new quantity to be?: ")  
-            current_ticket[2] = new_quantity
+            break
 
     else:
-        print("Ticket not found")
+            print("Ticket not found")
+
+    update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
+
+    if update_operation == "e" or update_operation == "exit":
+        return "cancelled ticket update"
+    
+    if update_operation == "n" or update_operation == "name":
+        new_name = input("What do you want the new name to be?: ")
+        current_ticket[0] = new_name
+
+    if update_operation == "p" or update_operation == "price":
+        new_price = input("What do you want the new price to be?: ")
+        current_ticket[1] = new_price
+
+    if update_operation == "q" or update_operation == "quantity":
+        new_quantity = input("What do you want the new quantity to be?: ")  
+        current_ticket[2] = new_quantity
+
+    
 
     
 
 def delete_ticket(ticket_name):
-    print("###Delete Tickets###")
     for i in range(len(ticket_record)):
         if ticket_name == ticket_record[i][0]:
             current_ticket = ticket_record[i]
             print(f"The current ticket info is: {current_ticket}")
-
-            deletion_confirmation = input(f"Are you sure you wish to delete {current_ticket[i]}?: ").lower()
-            if deletion_confirmation == "y" or deletion_confirmation == "yes":
-                for i in range(i, len(ticket_record)-1):
-                    ticket_record[i] = ticket_record[i+1]
-
-            else:
-                print("deletion aborted")
+            break
 
     else:
-        print("Ticket not found")
+            print("Ticket not found")
+
+    deletion_confirmation = input(f"Are you sure you wish to delete {current_ticket[i]}?: ").lower()
+    if deletion_confirmation == "y" or deletion_confirmation == "yes":
+        for i in range(i, len(ticket_record)-1):
+            ticket_record[i] = ticket_record[i+1]
+        
+        ticket_record.pop()
+
+    else:
+        print("deletion aborted")
+
+    
 
 
 
 def buy_ticket(ticket_name):
-    print("###Buy Tickets###")
     for i in range(len(ticket_record)):
         if ticket_name == ticket_record[i][0]:
 
@@ -139,16 +146,19 @@ while (ticket_operation != "exit" or ticket_operation != "e"):
 
     elif (ticket_operation == "u") or (ticket_operation == "update"):
         print()
+        print("###Update Tickets###")
         ticket_name = input("what is the name of the ticket to update?: ")
         update_ticket(ticket_name)
 
     elif (ticket_operation == "d") or (ticket_operation == "delete"):
         print()
+        print("###Delete Tickets###")
         ticket_name = input("What is the name of the ticket to delete?: ")
         delete_ticket(ticket_name)
 
     elif (ticket_operation == "b") or (ticket_operation == "buy"):
         print()
+        print("###Buy Tickets###")
         ticket_name = input("What is the name of the ticket to buy?: ")
         buy_ticket(ticket_name)
 
