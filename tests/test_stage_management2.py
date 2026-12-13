@@ -1,6 +1,7 @@
-import stage_management  # pyright: ignore[reportMissingImports]
+from src import stage_management  # pyright: ignore[reportMissingImports]
 import pytest
 
+import json
 
 @pytest.fixture(autouse=True)
 def clear_stages():

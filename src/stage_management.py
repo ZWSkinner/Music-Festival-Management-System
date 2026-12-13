@@ -1,11 +1,11 @@
-import csv
-from pathlib import Path
+import json
+
 """todo:
-add functionality to update and delete stages.
 add persistence to the stages dictionary using a file type try json.
 after all done change back #inputs as its easier to make pytests without inputs.
 """
 stages = {}
+
 
 def stage_management(stageinput):
     while True:
@@ -100,6 +100,7 @@ def delete(stage_name_to_del):
         return "Successfully deleted"
     except KeyError:
         return "Nothing to delete"
+
 
 if __name__ == "__main__":
     stage_management()
