@@ -5,8 +5,18 @@ after all done change back #inputs as its easier to make pytests without inputs.
 """
 stages = {}
 
-
-    
+def addfromfile(filename="stage_file.csv"):
+    try:
+        with open(filename, mode="r", newline="") as file:
+            read = csv.DictReader(file)
+            for row in read:
+                stages[row["Stage Name"]] = {
+                    "Stage Name": row["Stage Name"],
+                    "Stage Capacity": int(row["Stage Capacity"]),
+                    "Stage Location": row["Stage Location"],
+                }
+    except FileNotFoundError:
+        pass
 def stage_management(stageinput):
     while True:
         stageinput = stageinput.lower()
@@ -97,9 +107,10 @@ def delete(stage_name_to_del):
     #input ("Which stage would you like to delete?")
     try:
         stages.pop(stage_name_to_del)
+        write_csv(stages)
         return "Successfully deleted"
     except KeyError:
         return "Nothing to delete"
-
+        
 if __name__ == "__main__":
     stage_management()
