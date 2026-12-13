@@ -1,5 +1,4 @@
-import json
-
+import csv
 """todo:
 add persistence to the stages dictionary using a file type try json.
 after all done change back #inputs as its easier to make pytests without inputs.
@@ -7,10 +6,11 @@ after all done change back #inputs as its easier to make pytests without inputs.
 stages = {}
 
 
+    
 def stage_management(stageinput):
     while True:
         stageinput = stageinput.lower()
-        #input("What do you want? add/view/update/delete/exit: ")
+        #input("What do you want in stage management? add/view/update/delete/exit: ")
         print(stageinput)
         if stageinput == "add":
             add()
@@ -30,26 +30,27 @@ def stage_management(stageinput):
         else:
             return ("Please try again. You can only add, view, update or delete.")
 
-def add(stname,stcap,stloc):
-    stname =  stname
-    #input("provide stage name: ")
-    while True:
-        try:
-            stcap = int(stcap)
-            #input("provide stage capacity: ")
-            break
-        except ValueError:
-            return ("Invalid input. Please enter a valid number for stage capacity.")
-    stloc =  stloc
-    #input("provide stage location: ")
+FIELDNAMES = ["Stage Name", "Stage Capacity", "Stage Location"]
+
+def add(stname, stcap, stloc):
+    try:
+        stcap = int(stcap)
+    except ValueError:
+        return "Invalid input. Please enter a valid number for stage capacity."
     stages[stname] = {
         "Stage Name": stname,
         "Stage Capacity": stcap,
         "Stage Location": stloc,
     }
-    result = "added stage successfully"
-    return result
+    write_csv(stages)
+    return "added stage successfully"
 
+def write_csv(stages, filename="stage_file.csv"):
+    with open(filename, mode="w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(stages.values())
+        
 def view(stage_to_view):
     stage_to_view = stage_to_view
     #input("provide stage name to view: ")
@@ -75,32 +76,30 @@ def view(stage_to_view):
 
     return f"Stage not found: {stage_to_view} Please try agian."
 
-def update(stage_to_change,stage_new_name,stage_new_cap,stage_new_loc ):
-    stage_to_change = stage_to_change
-    #input("Which stage would you like to update?: ")
-    stage_new_name = stage_new_name
-    #input("enter the new name: ")
+def update(stage_to_change, stage_new_name, stage_new_cap, stage_new_loc):
+    if stage_to_change not in stages:
+        return f"Stage not found: {stage_to_change}"
     try:
         stage_new_cap = int(stage_new_cap)
-        #input("enter the new capacity: ")
     except ValueError:
         return "Invalid input. Please enter a valid number for stage capacity."
-    stage_new_loc = stage_new_loc
-    #input("enter the new location: ")
-    stages[stage_to_change].update({"stname":stage_new_name})
-    stages[stage_to_change].update({"stcap":stage_new_cap})
-    stages[stage_to_change].update({"stloc":stage_new_loc})
+    del stages[stage_to_change]
+    stages[stage_new_name] = {
+        "Stage Name": stage_new_name,
+        "Stage Capacity": stage_new_cap,
+        "Stage Location": stage_new_loc,
+    }
+    write_csv(stages)
     return f"Updated {stage_to_change} name to {stage_new_name}."
 
 def delete(stage_name_to_del):
     stage_name_to_del = stage_name_to_del
     #input ("Which stage would you like to delete?")
     try:
-        del stages[stage_name_to_del]
+        stages.pop(stage_name_to_del)
         return "Successfully deleted"
     except KeyError:
         return "Nothing to delete"
-
 
 if __name__ == "__main__":
     stage_management()

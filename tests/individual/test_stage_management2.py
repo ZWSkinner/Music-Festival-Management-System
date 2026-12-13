@@ -1,7 +1,6 @@
 from src import stage_management  # pyright: ignore[reportMissingImports]
 import pytest
-
-import json
+import csv
 
 @pytest.fixture(autouse=True)
 def clear_stages():
@@ -63,3 +62,14 @@ def test_delete():
 def test_delete_invalid():
     result = stage_management.delete("invalid stage")
     assert result == "Nothing to delete"
+    
+@pytest.fixture(autouse=True)
+def clean(tmp_path, monkeypatch):
+    stage_management.stages.clear()
+    monkeypatch.chdir(tmp_path)   # stage_file.csv gets written to a temp dir
+
+def test_add_writes_csv():
+    assert stage_management.add("Main", "500", "North") == "added stage successfully"
+    with open("stage_file.csv") as f:
+        rows = list(csv.DictReader(f))
+    assert rows == [{"Stage Name": "Main", "Stage Capacity": "500", "Stage Location": "North"}]
