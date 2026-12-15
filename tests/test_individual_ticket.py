@@ -1,19 +1,30 @@
 # Tests for core individual functionality
 
 import pytest
+import sys
+sys.path.append("src")
 
-def test_create_ticket():
-    assert ticket_record == ["standard", "5.00",  "500"]
+import ticket_management
+from ticket_management import ticket_record, current_ticket
 
-def test_read_ticket():
-    assert current_ticket == ["standard", "5.00", "500"]
+def test_create_ticket_normal():
+    result = ticket_management.create_ticket("special", 8.00, 500)
+    assert result == "ticket created successfully"
 
-def test_update_ticket():
-    assert ticket_record == ["standard", "8.00", "500"]
+def test_read_ticket_normal():
+    result = ticket_management.read_ticket()
+    assert result == "tickets displayed successfully"
 
-def test_delete_ticket():
-    assert ticket_record == []
+def test_update_ticket_normal():
+    result = ticket_management.update_ticket("special")
+    assert result == "ticket updated successfully"
 
-def test_buy_ticket():
-    assert ticket_record == ["standard", "8.00", "499"]
+def test_delete_ticket_normal():
+    result = ticket_management.delete_ticket("special")
+    assert result == "ticket deleted successfully"
+
+def test_buy_ticket_normal():
+    result = ticket_management.buy_ticket("special")
+    assert result == "ticket bought successfully"
+
     
