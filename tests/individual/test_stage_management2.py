@@ -1,4 +1,4 @@
-from src import stage_management  # pyright: ignore[reportMissingImports]
+from individual import stage_management  # pyright: ignore[reportMissingImports]
 import pytest
 import csv
 

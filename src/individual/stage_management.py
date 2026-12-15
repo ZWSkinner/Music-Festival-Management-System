@@ -1,6 +1,7 @@
 import csv
 """todo:
-add persistence to the stages dictionary using a file type try json.
+add persistence to the stages dictionary using a file type csv.
+add tests to make sure it does the csv fully
 after all done change back #inputs as its easier to make pytests without inputs.
 """
 stages = {}
