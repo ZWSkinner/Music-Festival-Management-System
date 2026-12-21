@@ -1,1 +1,4 @@
 name,price,quantity
+standard,5.00,500
+vip,10.00,200
+special,15.00,100
