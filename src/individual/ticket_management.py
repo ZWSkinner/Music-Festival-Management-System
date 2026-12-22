@@ -142,24 +142,7 @@ def delete_ticket(ticket_name):
 
 
 
-def buy_ticket(ticket_name):
-    try:
 
-        for ticket_name, ticket in ticket_record.items():
-            if ticket_name == ticket_record["name"]:
-                current_ticket = ticket
-                print(f"Current quantity for {current_ticket["name"]} is {current_ticket["quantity"]}")
-                current_ticket["quanity"] = current_ticket["quanity"] - 1
-                print(f"The new quantity for {current_ticket["name"]} is {current_ticket["quantity"]}\n")
-                break
-
-        else:
-            print("Ticket not found")
-
-        return "ticket bought successfully"
-
-    except:
-        print("Failed to buy ticket")
 
 
 
@@ -173,13 +156,14 @@ def ticket_core():
     #Program introduction
     print("#################################")
     print("Welcome to the ticket management interface")
+    print("Here you can create, view, update and delete tickets and their data")
     print("#################################")
 
 
 
     while (ticket_operation != "exit" or ticket_operation != "e"):
 
-        ticket_operation = input("\nwhat do you wish to do?:\n[C]reate\n[R]ead\n[U]pdate\n[D]elete\n[B]uy\n").lower()
+        ticket_operation = input("\nwhat do you wish to do?:\n[C]reate\n[R]ead\n[U]pdate\n[D]elete\n").lower()
 
         if (ticket_operation == "c") or (ticket_operation == "create"):
             print()
@@ -235,12 +219,6 @@ def ticket_core():
             delete_ticket(ticket_name)
             write_to_csv()
 
-        elif (ticket_operation == "b") or (ticket_operation == "buy"):
-            print()
-            print("###Buy Tickets###")
-            ticket_name = input("What is the name of the ticket to buy?: ").lower()
-            buy_ticket(ticket_name)
-            write_to_csv()
 
         elif(ticket_operation == "exit"):
             break
