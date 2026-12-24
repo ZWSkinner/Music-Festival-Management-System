@@ -83,43 +83,25 @@ def read_ticket():
         return "failed to read ticket"
 
 
-def update_ticket(update_operation):
+def update_ticket(new_name, new_price, new_quantity):
     try: 
-        if update_operation == "e" or update_operation == "exit":
-            return "cancelled ticket update"
-        
-        if update_operation == "n" or update_operation == "name":
-            new_name = input("What do you want the new name to be?: ").lower()
-            current_ticket["name"] = new_name
-
-        if update_operation == "p" or update_operation == "price":
-            new_price = float(input("What do you want the new price to be?: ")).lower()
-            current_ticket["price"] = new_price
-
-        if update_operation == "q" or update_operation == "quantity":
-            new_quantity = int(input("What do you want the new quantity to be?: ")).lower()
-            current_ticket["quantity"] = new_quantity
-
+        current_ticket["name"] = new_name
+        current_ticket["price"] = new_price
+        current_ticket["quantity"] = new_quantity
 
         return "ticket updated successfully"
     
     except:
         print("failed to update ticket")
+        return"failed to update ticket"
 
 
-def delete_ticket(ticket_name_to_delete):
+def delete_ticket(ticket_to_delete):
     try:
-        for ticket_name, ticket in ticket_record.items():
-            if ticket_name_to_delete == ticket["name"]:
+        for ticket_name_delete, ticket in ticket_record.items():
+            if ticket_to_delete == ticket["name"]:
                 current_ticket = ticket
-                print(f"The current ticket info is: {current_ticket}")
-                break
-
-        else:
-                print("Ticket not found")
-
-        deletion_confirmation = input(f"Are you sure you wish to delete {current_ticket["name"]}?: ").lower()
-        if deletion_confirmation == "y" or deletion_confirmation == "yes":
+        
             ticket_record.pop(current_ticket["name"])
 
         else:
@@ -188,9 +170,9 @@ def ticket_core():
 
             print("###Update Tickets###")
 
-            ticket_name_to_update = input("what is the name of the ticket to update?: ").lower()
-            for ticket_name, ticket in ticket_record.items():
-                    if ticket_name_to_update == ticket["name"]:
+            ticket_to_update = input("what is the name of the ticket to update?: ").lower()
+            for ticket_name_update, ticket in ticket_record.items():
+                    if ticket_to_update == ticket["name"]:
                         current_ticket = ticket
                         print(f"The current ticket info is: {current_ticket}")
                         break
@@ -200,21 +182,39 @@ def ticket_core():
                     continue
             
             update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
-            update_ticket(update_operation)
-            print(ticket_record)
+
+            if update_operation == "e" or update_operation == "exit":
+                        return "cancelled ticket update"
+                    
+            if update_operation == "n" or update_operation == "name":
+                new_name = input("What do you want the new name to be?: ").lower()
+    
+            if update_operation == "p" or update_operation == "price":
+                new_price = float(input("What do you want the new price to be?: ")).lower()
+    
+            if update_operation == "q" or update_operation == "quantity":
+                new_quantity = int(input("What do you want the new quantity to be?: ")).lower()
+
+            update_ticket(new_name, new_price, new_quantity)
             ticket_record.pop(ticket_name)
-            print(ticket_record)
             ticket_record[current_ticket["name"]] = current_ticket
-            print(ticket_record)
+            
             write_to_csv()
          
 
         elif (ticket_operation == "d") or (ticket_operation == "delete"):
             print()
             print("###Delete Tickets###")
-            ticket_name_delete = input("What is the name of the ticket to delete?: ").lower()
-            delete_ticket(ticket_name_delete)
-            write_to_csv()
+
+            ticket_to_delete = input("What is the name of the ticket to delete?: ").lower()   
+            deletion_confirmation = input(f"Are you sure you wish to delete {current_ticket["name"]}?: ").lower()
+
+            if (deletion_confirmation == "y") or (deletion_confirmation == "yes"):
+                delete_ticket(ticket_to_delete)
+                write_to_csv()
+
+            else:
+                print("deletion aborted")
 
 
         elif(ticket_operation == "exit"):
@@ -223,5 +223,5 @@ def ticket_core():
         else:
             print("That is not a valid operation.")
 
-
-ticket_core()
+if __name__ == "__main__":
+    ticket_core()
