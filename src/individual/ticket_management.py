@@ -6,14 +6,7 @@ The main structure for ticket management
 of the music festival management system
 """
 
-tickets_remaining = 0
-iterate = 0
-total_no_tickets = 0
 
-
-ticket_name = ""
-ticket_price = ""
-ticket_quantity = ""
 
 ticket_record = {}
 current_ticket = {}
@@ -40,9 +33,9 @@ def read_from_csv(filename = "ticket_files/tickets.csv"):
 
 
 
-def write_to_csv(filename = "ticket_files/tickets.cvs"):
+def write_to_csv(filename = "ticket_files/tickets.csv"):
     try:
-        with open(filename, "w", ) as file:
+        with open(filename, "w") as file:
             writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
             writer.writeheader()
             writer.writerows(ticket_record.values())
@@ -62,7 +55,7 @@ def create_ticket(ticket_name, ticket_price, ticket_quantity):
         current_ticket["price"] = ticket_price
         current_ticket["quantity"] = ticket_quantity
 
-        ticket_record["t",iterate+1] = current_ticket
+        ticket_record[ticket_name] = current_ticket
 
         #test prints
         #print(current_ticket)
@@ -100,13 +93,12 @@ def update_ticket(update_operation):
             current_ticket["name"] = new_name
 
         if update_operation == "p" or update_operation == "price":
-            new_price = input("What do you want the new price to be?: ").lower()
+            new_price = float(input("What do you want the new price to be?: ")).lower()
             current_ticket["price"] = new_price
 
         if update_operation == "q" or update_operation == "quantity":
-            new_quantity = input("What do you want the new quantity to be?: ").lower()
+            new_quantity = int(input("What do you want the new quantity to be?: ")).lower()
             current_ticket["quantity"] = new_quantity
-
 
 
         return "ticket updated successfully"
@@ -115,10 +107,10 @@ def update_ticket(update_operation):
         print("failed to update ticket")
 
 
-def delete_ticket(ticket_name):
+def delete_ticket(ticket_name_to_delete):
     try:
         for ticket_name, ticket in ticket_record.items():
-            if ticket_name == ticket["name"]:
+            if ticket_name_to_delete == ticket["name"]:
                 current_ticket = ticket
                 print(f"The current ticket info is: {current_ticket}")
                 break
@@ -133,12 +125,12 @@ def delete_ticket(ticket_name):
         else:
             print("deletion aborted")
 
-        return "ticket successfully deleted"
+        return "ticket deleted successfully"
 
     except:
         print("Failed to delete ticket")
 
-    
+
 
 
 
@@ -196,27 +188,32 @@ def ticket_core():
 
             print("###Update Tickets###")
 
-            ticket_name = input("what is the name of the ticket to update?: ").lower()
+            ticket_name_to_update = input("what is the name of the ticket to update?: ").lower()
             for ticket_name, ticket in ticket_record.items():
-                    if ticket_name == ticket_record["name"]:
+                    if ticket_name_to_update == ticket["name"]:
                         current_ticket = ticket
                         print(f"The current ticket info is: {current_ticket}")
                         break
             
             else:
                     print("Ticket not found")
+                    continue
             
             update_operation = input("Do you wish to change [N]ame, [P]rice, or [Q]uantity?: ").lower()
             update_ticket(update_operation)
-            ticket_record[ticket_name] = current_ticket
+            print(ticket_record)
+            ticket_record.pop(ticket_name)
+            print(ticket_record)
+            ticket_record[current_ticket["name"]] = current_ticket
+            print(ticket_record)
             write_to_csv()
          
 
         elif (ticket_operation == "d") or (ticket_operation == "delete"):
             print()
             print("###Delete Tickets###")
-            ticket_name = input("What is the name of the ticket to delete?: ").lower()
-            delete_ticket(ticket_name)
+            ticket_name_delete = input("What is the name of the ticket to delete?: ").lower()
+            delete_ticket(ticket_name_delete)
             write_to_csv()
 
 
